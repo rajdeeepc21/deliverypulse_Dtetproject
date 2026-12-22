@@ -1,0 +1,33 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment & API secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+
+# Database runtime files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.db.bak
+data/*.sqlite
+data/*.sqlite3
+
+# Node & build output
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+venv/
+frontend/tsconfig.tsbuildinfo

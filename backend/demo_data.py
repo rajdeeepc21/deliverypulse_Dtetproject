@@ -1,0 +1,88 @@
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+
+# Clearly labelled demonstration records ONLY loaded when the user explicitly requests it.
+# They do NOT fabricate live Google Routes API responses.
+def get_demo_shipments() -> list[dict]:
+    now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    return [
+        {
+            "shipment_code": "DEMO-001",
+            "customer_ref": "DEMO-ORD-401",
+            "origin": "Patna, Bihar, India",
+            "destination": "Gaya, Bihar, India",
+            "travel_mode": "DRIVE",
+            "priority": "Standard",
+            "status": "Pending Analysis",
+            "planned_departure_at": (now + timedelta(hours=1)).isoformat(),
+            "planned_delivery_at": (now + timedelta(hours=5)).isoformat(),
+            "actual_delivery_at": None,
+            "notes": "Demonstration record: ready for route calculation with Google Routes API.",
+        },
+        {
+            "shipment_code": "DEMO-002",
+            "customer_ref": "DEMO-ORD-402",
+            "origin": "Delhi, India",
+            "destination": "Jaipur, Rajasthan, India",
+            "travel_mode": "DRIVE",
+            "priority": "Express",
+            "status": "Pending Analysis",
+            "planned_departure_at": (now + timedelta(hours=2)).isoformat(),
+            "planned_delivery_at": (now + timedelta(hours=8)).isoformat(),
+            "actual_delivery_at": None,
+            "notes": "Demonstration record: express highway corridor.",
+        },
+        {
+            "shipment_code": "DEMO-003",
+            "customer_ref": "DEMO-ORD-403",
+            "origin": "Mumbai, Maharashtra, India",
+            "destination": "Pune, Maharashtra, India",
+            "travel_mode": "DRIVE",
+            "priority": "High",
+            "status": "Pending Analysis",
+            "planned_departure_at": (now + timedelta(hours=1)).isoformat(),
+            "planned_delivery_at": (now + timedelta(hours=5)).isoformat(),
+            "actual_delivery_at": None,
+            "notes": "Demonstration record: high-priority intercity lane.",
+        },
+        {
+            "shipment_code": "DEMO-004",
+            "customer_ref": "DEMO-ORD-404",
+            "origin": "Bengaluru, Karnataka, India",
+            "destination": "Mysuru, Karnataka, India",
+            "travel_mode": "DRIVE",
+            "priority": "Standard",
+            "status": "Pending Analysis",
+            "planned_departure_at": (now + timedelta(hours=3)).isoformat(),
+            "planned_delivery_at": (now + timedelta(hours=8)).isoformat(),
+            "actual_delivery_at": None,
+            "notes": "Demonstration record: southern regional delivery.",
+        },
+        {
+            "shipment_code": "DEMO-005",
+            "customer_ref": "DEMO-ORD-405",
+            "origin": "Kolkata, West Bengal, India",
+            "destination": "Durgapur, West Bengal, India",
+            "travel_mode": "DRIVE",
+            "priority": "Low",
+            "status": "Pending Analysis",
+            "planned_departure_at": (now + timedelta(hours=4)).isoformat(),
+            "planned_delivery_at": (now + timedelta(hours=10)).isoformat(),
+            "actual_delivery_at": None,
+            "notes": "Demonstration record: standard industrial freight lane.",
+        },
+        {
+            "shipment_code": "DEMO-006",
+            "customer_ref": "DEMO-ORD-406",
+            "origin": "Hyderabad, Telangana, India",
+            "destination": "Vijayawada, Andhra Pradesh, India",
+            "travel_mode": "DRIVE",
+            "priority": "High",
+            "status": "Pending Analysis",
+            "planned_departure_at": (now + timedelta(hours=2)).isoformat(),
+            "planned_delivery_at": (now + timedelta(hours=9)).isoformat(),
+            "actual_delivery_at": None,
+            "notes": "Demonstration record: regional distribution corridor.",
+        },
+    ]
